@@ -101,3 +101,33 @@ async function obtenerArticulosCompletados() {
     throw new Error(data.error || "Error al obtener artículos completados");
   return data.completados;
 }
+
+async function borrarProgresoUsuario(confirmacion) {
+  const res = await fetch("/api/user/borrar_progreso.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": window.csrfToken || "",
+    },
+    credentials: "include",
+    body: JSON.stringify({ confirmacion }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Error al borrar el progreso");
+  return data;
+}
+
+async function eliminarCuentaUsuario(password, confirmacion) {
+  const res = await fetch("/api/user/eliminar_cuenta.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": window.csrfToken || "",
+    },
+    credentials: "include",
+    body: JSON.stringify({ password, confirmacion }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Error al eliminar la cuenta");
+  return data;
+}

@@ -205,7 +205,7 @@ html[data-theme="dark"] header {
   background-color: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(10px);
   border-right: 1px solid rgba(255, 255, 255, 0.2);
-  z-index: 999999;
+  z-index: 99999999999;
   transition: 0.3s ease;
   box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
 }

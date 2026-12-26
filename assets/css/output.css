@@ -24,10 +24,6 @@
   position: relative
 }
 
-.bottom-0 {
-  bottom: 0px
-}
-
 .bottom-\[-25px\] {
   bottom: -25px
 }
@@ -90,6 +86,10 @@
   margin-top: 1rem
 }
 
+.mt-1 {
+  margin-top: 0.25rem
+}
+
 .block {
   display: block
 }
@@ -146,16 +146,17 @@
   height: 100px
 }
 
-.h-\[80dvh\] {
-  height: 80dvh
-}
-
 .h-auto {
   height: auto
 }
 
 .h-full {
   height: 100%
+}
+
+.h-fit {
+  height: -moz-fit-content;
+  height: fit-content
 }
 
 .min-h-screen {
@@ -293,6 +294,10 @@
 
 .gap-8 {
   gap: 2rem
+}
+
+.gap-1 {
+  gap: 0.25rem
 }
 
 .overflow-hidden {

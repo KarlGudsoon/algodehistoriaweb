@@ -17,7 +17,7 @@ const HEADER_HTML = `
     </ul>
   </nav>
 
-  <div class="flex-1 flex justify-end gap-4">
+  <div class="flex-1 flex justify-end gap-1">
     <button
       data-tema-boton
       type="button"

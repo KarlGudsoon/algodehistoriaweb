@@ -33,7 +33,16 @@ async function inicializarEstadisticas() {
 
 function renderizarUsuario(datos) {
   const primerNombre = datos.name?.trim().split(/\s+/)[0] || "Usuario";
-  document.getElementById("nombreUsuario").textContent = primerNombre;
+  document.querySelectorAll(".nombre-usuario").forEach((el) => {
+    el.textContent = primerNombre;
+  });
+  document.querySelectorAll(".correo-usuario").forEach((el) => {
+    el.textContent = datos.email || "Correo no disponible";
+  });
+  const fechaMiembro = new Date(datos.created_at);
+  document.querySelectorAll(".fecha-miembro").forEach((el) => {
+    el.textContent = fechaMiembro.toLocaleDateString("es-CL");
+  });
 }
 
 function renderizarNivel(nivelInfo) {

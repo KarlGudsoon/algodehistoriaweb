@@ -29,12 +29,18 @@ async function login(email, password) {
 }
 
 async function logout() {
-  await fetch("/api/auth/logout.php", {
-    method: "POST",
-    credentials: "include",
-  });
-  window.csrfToken = null;
-  window.location.href = "/";
+  try {
+    await fetch("/api/auth/logout.php", {
+      method: "POST",
+      headers: {
+        "X-CSRF-Token": window.csrfToken || "",
+      },
+      credentials: "include",
+    });
+  } finally {
+    window.csrfToken = null;
+    window.location.href = "/";
+  }
 }
 
 async function checkSession() {

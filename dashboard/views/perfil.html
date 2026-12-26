@@ -1,4 +1,170 @@
-<div class="vista-perfil">
+<div class="px-2 py-2 md:px-8 md:py-4 flex-1 flex flex-col gap-4">
   <h1>Mi Perfil</h1>
-  <div id="datosPerfil"></div>
+
+  <div class="header flex-wrap">
+    <div class="bienvenida">
+      <div class="usuarioAvatar"></div>
+      <div class="flex flex-col gap-2 justify-center">
+        <h2>¡Hola, <span class="nombre-usuario"></span>!</h2>
+        <span class="nombreNivel">Explorador histórico</span>
+        <p>Sigue aprendiendo sobre historia y ve tus estadisticas</p>
+      </div>
+    </div>
+    <div class="flex flex-1 gap-2 justify-around flex-wrap">
+      <div class="contenedor-nivel">
+        <div class="h-[100px]" id="insignia-nivel">
+          <img
+            class="h-full drop-shadow-md"
+            src="/assets/icons/insignias/1.svg"
+            alt=""
+          />
+        </div>
+        <div class="info-nivel w-full flex flex-col gap-2">
+          <div class="texto-nivel">
+            <span
+              class="font-bold px-3 py-1 rounded-2xl bg-black bg-opacity-10"
+              id="nivelUsuario"
+            ></span>
+            <div class="xp">
+              <span id="xpActual"></span> / <span id="xpSiguiente"></span> XP
+            </div>
+          </div>
+          <div class="progreso-nivel shadow-sm">
+            <div class="shadow-md" id="barraNivel"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 items-center justify-center">
+        <div class="flex gap-2 items-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1.5rem"
+            height="1.5rem"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="#fde047"
+              d="M4 20h16v2H4zM21 5a1 1 0 0 0-1 1a.9.9 0 0 0 .064.332a1.1 1.1 0 0 0 .167.283l-2.12 1.692L15.994 10L14.24 6.927l-1.752-3.072a1.05 1.05 0 0 0 .369-.353A.95.95 0 0 0 13 3a1 1 0 1 0-2 0a.95.95 0 0 0 .143.502a1.05 1.05 0 0 0 .369.353L9.757 6.927L8.002 10L5.886 8.308L3.769 6.615a1.1 1.1 0 0 0 .167-.283A.9.9 0 0 0 4 6a1 1 0 1 0-1 1a.2.2 0 0 0 .041-.007a.2.2 0 0 1 .041-.01l.459 5.509L4 18h16l.459-5.508l.459-5.509a.2.2 0 0 1 .04.01A.2.2 0 0 0 21 7a1 1 0 1 0 0-2"
+            />
+          </svg>
+          <h3 class="m-0">Puntos</h3>
+        </div>
+        <span
+          class="text-3xl font-extrabold text-yellow-300"
+          id="xpTotal"
+        ></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor-infocards">
+    <div class="infocards h-fit">
+      <div id="datosPerfil" class="p-4">
+        <h2 class="mt-1">DATOS DEL USUARIO</h2>
+        <ul>
+          <li>Nombre: <span class="nombre-usuario"></span></li>
+          <li>Correo: <span class="correo-usuario"></span></li>
+          <li>Miembro desde: <span class="fecha-miembro"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor-infocards">
+    <div id="perfilAcciones" class="infocards h-fit w-full">
+      <div class="perfil-acciones p-4 w-full">
+        <h2 class="mt-1">CONFIGURACIÓN DE LA CUENTA</h2>
+        <p class="perfil-acciones-descripcion">
+          Administra tu progreso y tu cuenta. Estas acciones son permanentes.
+        </p>
+
+        <div class="perfil-accion">
+          <div class="perfil-accion-info">
+            <h3>Borrar progreso</h3>
+            <p>
+              Reinicia tu XP, nivel, cartas, países e historial de artículos. Tu
+              cuenta y tu sesión se mantienen.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnMostrarBorrarProgreso"
+            class="btn-accion btn-accion-advertencia"
+          >
+            Borrar progreso
+          </button>
+          <form id="formBorrarProgreso" class="perfil-accion-confirmacion" hidden>
+            <label class="perfil-accion-label" for="confirmacionBorrarProgreso">
+              Escribe <strong>BORRAR</strong> para confirmar el reinicio total.
+            </label>
+            <input
+              id="confirmacionBorrarProgreso"
+              class="perfil-accion-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="BORRAR"
+            />
+            <p id="estadoBorrarProgreso" class="perfil-accion-estado" aria-live="polite"></p>
+            <div class="perfil-accion-botones">
+              <button type="button" id="btnCancelarBorrarProgreso" class="btn-accion btn-accion-secundario">
+                Cancelar
+              </button>
+              <button type="submit" id="btnConfirmarBorrarProgreso" class="btn-accion btn-accion-advertencia">
+                Confirmar borrado
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="perfil-accion perfil-accion-peligro">
+          <div class="perfil-accion-info">
+            <h3>Eliminar cuenta</h3>
+            <p>
+              Elimina tu cuenta y todos tus datos de forma permanente. Esta acción
+              no se puede deshacer.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnMostrarEliminarCuenta"
+            class="btn-accion btn-accion-peligro"
+          >
+            Eliminar cuenta
+          </button>
+          <form id="formEliminarCuenta" class="perfil-accion-confirmacion" hidden>
+            <label class="perfil-accion-label" for="passwordEliminarCuenta">
+              Contraseña actual
+            </label>
+            <input
+              id="passwordEliminarCuenta"
+              class="perfil-accion-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Tu contraseña"
+            />
+            <label class="perfil-accion-label" for="confirmacionEliminarCuenta">
+              Escribe <strong>ELIMINAR</strong> para confirmar.
+            </label>
+            <input
+              id="confirmacionEliminarCuenta"
+              class="perfil-accion-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="ELIMINAR"
+            />
+            <p id="estadoEliminarCuenta" class="perfil-accion-estado" aria-live="polite"></p>
+            <div class="perfil-accion-botones">
+              <button type="button" id="btnCancelarEliminarCuenta" class="btn-accion btn-accion-secundario">
+                Cancelar
+              </button>
+              <button type="submit" id="btnConfirmarEliminarCuenta" class="btn-accion btn-accion-peligro">
+                Eliminar mi cuenta
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

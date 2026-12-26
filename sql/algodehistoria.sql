@@ -509,6 +509,22 @@ INSERT INTO `paises_territorios` (`id`, `pais_id`, `iso`, `orden`) VALUES
 
 -- --------------------------------------------------------
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `rate_limits`
+--
+
+CREATE TABLE `rate_limits` (
+  `id` int NOT NULL,
+  `clave` char(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `accion` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `intentos` int UNSIGNED NOT NULL DEFAULT 0,
+  `ventana_inicio` datetime NOT NULL,
+  `bloqueado_hasta` datetime DEFAULT NULL,
+  `actualizado_en` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Estructura de tabla para la tabla `usuarios`
 --
@@ -694,6 +710,14 @@ ALTER TABLE `personalidades`
 ALTER TABLE `paises`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
+
+--
+-- Indices de la tabla `rate_limits`
+--
+ALTER TABLE `rate_limits`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_rate_limits_clave_accion` (`clave`,`accion`),
+  ADD KEY `idx_rate_limits_bloqueado_hasta` (`bloqueado_hasta`);
 
 --
 -- Indices de la tabla `paises_acontecimientos`

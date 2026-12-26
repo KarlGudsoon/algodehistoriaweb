@@ -1,11 +1,9 @@
 <?php
-require __DIR__ . '/../config/session_config.php';
+require __DIR__ . '/../includes/sesion.php';
 require __DIR__ . '/../config/csrf.php';
 
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-
-session_start();
 
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);

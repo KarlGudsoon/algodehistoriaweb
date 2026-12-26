@@ -125,9 +125,7 @@
 
     mostrarSkeletonPais();
     actualizarPais(pais, slug);
-    document
-      .querySelector(".contenedor-capsula-pais")
-      .classList.add("active");
+    document.querySelector(".contenedor-capsula-pais").classList.add("active");
     document.querySelector(".capsula-pais").classList.add("active");
     vincularSkeletonImagenes();
     sonidoSeleccion();
@@ -171,8 +169,7 @@
     const siguiente = document.getElementById("capsula-pais-siguiente");
     if (!anterior || !siguiente) return;
 
-    const mostrar =
-      evolucionesNavegacion && evolucionesNavegacion.length > 1;
+    const mostrar = evolucionesNavegacion && evolucionesNavegacion.length > 1;
     anterior.classList.toggle("oculto", !mostrar);
     siguiente.classList.toggle("oculto", !mostrar);
   }
@@ -240,12 +237,14 @@
       territorioPais[0].setContent(pais.territorio);
     }
 
-    document.querySelectorAll(".caracteristicas-pais li span").forEach((span) => {
-      if (span.textContent.trim().split(/\s+/).length > 12) {
-        span.textContent =
-          span.textContent.trim().split(" ").slice(0, 10).join(" ") + "…";
-      }
-    });
+    document
+      .querySelectorAll(".caracteristicas-pais li span")
+      .forEach((span) => {
+        if (span.textContent.trim().split(/\s+/).length > 12) {
+          span.textContent =
+            span.textContent.trim().split(" ").slice(0, 10).join(" ") + "…";
+        }
+      });
 
     let bandera = document.getElementById("capsula-pais-bandera");
     bandera.src = pais.bandera;
@@ -355,10 +354,7 @@
       ) {
         botonTerritorio.dataset.capsulaTerritorioBindeado = "true";
         botonTerritorio.addEventListener("click", () => {
-          if (
-            typeof window.onMostrarTerritorios === "function" &&
-            paisActual
-          ) {
+          if (typeof window.onMostrarTerritorios === "function" && paisActual) {
             window.onMostrarTerritorios(paisActual);
           }
         });
