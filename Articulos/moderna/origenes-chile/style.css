@@ -291,7 +291,7 @@ h1 {
 
 .carta-pueblo {
   width: 100px;
-  height: 100px;
+  height: 100px !important;
   background-color: var(--primarycolor);
   border-radius: 1rem;
   box-shadow: 0.2rem 0.2rem 0.5rem rgb(0, 0, 0, 0.2);
@@ -367,7 +367,7 @@ h1 {
 }
 
 .carta-pueblo img {
-  height: 100%;
+  height: 100% !important;
   width: 100%;
   object-fit: cover;
   object-position: center;

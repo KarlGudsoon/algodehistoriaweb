@@ -1,4 +1,4 @@
-.gradient-background {
+﻿.gradient-background {
   background: linear-gradient(
     133deg,
     #603512,
@@ -1426,13 +1426,11 @@
   align-items: center;
   pointer-events: all;
   transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  transition-delay: 0s;
 }
 
 .capsula-pais.active {
   opacity: 1;
   transform: translateY(0%);
-  transition-delay: 0.5s;
 }
 
 .capsula-pais h2 {
@@ -1965,4 +1963,129 @@
   .capsula-pais-img img {
     mask-image: linear-gradient(to bottom, transparent 0%, black 70%);
   }
+}
+
+/* ===== Overlay compartido (dashboard + articulos) ===== */
+.overlay-carta {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.overlay-carta.activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+.overlay-carta.oculto {
+  display: none;
+}
+#carta-expandida-contenedor {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  container-type: inline-size;
+  container-name: carta;
+}
+
+/* ===== Articulo: carta centrada con sobre encima ===== */
+.carta-articulo-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.carta-articulo-stage #carta-expandida-contenedor {
+  pointer-events: none;
+}
+.overlay-carta.activo .carta-articulo-stage #carta-expandida-contenedor {
+  pointer-events: auto;
+}
+.sobre-carta.articulo-sobre-carta {
+  position: fixed;
+  top: var(--carta-top, 50%);
+  left: var(--carta-left, 50%);
+  width: var(--carta-w, 300px);
+  height: var(--carta-h, 400px);
+  margin: 0 !important;
+  bottom: auto !important;
+  right: auto !important;
+  scale: 1 !important;
+  transform: translateY(40px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1002;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.sobre-carta.articulo-sobre-carta.active {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  bottom: auto;
+}
+.sobre-carta.articulo-sobre-carta.oculto {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px) scale(0.96);
+}
+.msg-abrirsobre-articulo {
+  position: fixed;
+  top: calc(var(--carta-top, 50%) - 70px);
+  left: var(--carta-left, 50%);
+  width: var(--carta-w, 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: #fff;
+  font: 600 1rem "BreeSerif";
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1003;
+  transition: opacity 0.2s ease;
+  animation: float 3s ease-in-out infinite;
+}
+.msg-abrirsobre-articulo.active {
+  opacity: 1;
+}
+.msg-abrirsobre-articulo img {
+  width: 28px;
+  filter: brightness(0) invert(1);
+}
+.confetti-carta-articulo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1005;
+}
+#carta-expandida-contenedor .item {
+  /* asegurar que la carta renderizada en overlay use tamaño completo */
+}
+@media (max-width: 640px) {
+  .msg-abrirsobre-articulo {
+    font-size: 0.9rem;
+    top: calc(var(--carta-top, 50%) - 56px);
+  }
+}
+
+/* Seguridad: la carta dentro del overlay debe comportarse como en dashboard */
+.overlay-carta #carta-expandida-contenedor .item {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  scale: 1 !important;
+  transform: none;
+}
+.overlay-carta #carta-expandida-contenedor .item.animate__tada {
+  scale: 1 !important;
 }

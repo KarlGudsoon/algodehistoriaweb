@@ -54,6 +54,7 @@ session_regenerate_id(true);
 $_SESSION['user_id'] = $user['id'];
 $_SESSION['email'] = $user['email'];
 $_SESSION['name'] = $user['name'];
+$_SESSION['created_at'] = $user['created_at'];
 
 rateLimitLimpiar($pdo, 'login', $claveIp);
 if ($claveEmail !== null) {
@@ -69,5 +70,6 @@ echo json_encode([
         'id' => $user['id'],
         'email' => $user['email'],
         'name' => $user['name'],
+        'created_at' => $user['created_at'],
     ]
 ]);

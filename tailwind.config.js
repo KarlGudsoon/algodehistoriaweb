@@ -19,6 +19,7 @@ module.exports = {
         medieval: "#f8b229",
         moderna: "#2ecc71",
         contemporanea: "#9b59b6",
+        texto: "var(--color-texto)",
       },
       fontFamily: {
         heading: ["'Bebas Neue'", "sans-serif"],

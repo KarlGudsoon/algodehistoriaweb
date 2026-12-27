@@ -32,6 +32,7 @@ async function inicializarEstadisticas() {
 }
 
 function renderizarUsuario(datos) {
+  console.log(datos);
   const primerNombre = datos.name?.trim().split(/\s+/)[0] || "Usuario";
   document.querySelectorAll(".nombre-usuario").forEach((el) => {
     el.textContent = primerNombre;
@@ -140,6 +141,7 @@ async function renderizarCartaDestacada() {
   const contenedorCarta = document.getElementById("cartaDestacada");
 
   const carta = await obtenerCartaDestacada();
+  console.log(carta);
 
   if (!carta) {
     contenedorCarta.innerHTML = `

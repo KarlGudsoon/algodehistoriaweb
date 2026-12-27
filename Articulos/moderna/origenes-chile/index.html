@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
   <head>
     <title>Conquista de Chile - Edad Moderna</title>
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/global.css">
+    <link rel="stylesheet" href="/assets/css/cartas.css">
     <link rel="stylesheet" href="/assets/css/output.css">
     <script src="/js/services/authService.js"></script>
     <script src="/js/components.js"></script>
@@ -140,69 +141,7 @@
           [Definición del concepto]
         </p>
       </div>
-      <div class="contenedor-personaje" id="contenedor-personaje">
-        <div class="sobre-carta" id="sobre-carta">  
-          <img id="imagen-sobre" src="/svg/logo-white.svg">
-          <h1 id="titulo-sobre"></h1>
-        </div>
-        <div class="item" id="personaje-historico" data-tilt>
-          <div id="msg-abrirsobre">Haz click en el sobre para abrir la carta <img src="/assets/icons/up.svg"></div> 
-          <div class="concepto-cerrar" id="carta-cerrar">-</div>
-          <div id="carta-expandir">«»</div>
-          <div class="etiqueta">
-            <span>Personaje Histórico</span>
-            <h1 id="nombre-personaje"></h1>
-            <span id="categoria-personaje" class="etiqueta-prehistoria"></span>
-          </div>
-          <div class="contenedor-caracteristicas">
-            <span id="puntaje-carta-personaje">[Valoración general]</span>
-            <span class="caracteristicas-personaje-frontal"><img src="/assets/icons/dado1.png"><p class="caracteristica-frontal" id="caracteristica-1"></p></span>
-            <span class="caracteristicas-personaje-frontal"><img src="/assets/icons/dado1.png"><p class="caracteristica-frontal" id="caracteristica-2"></p></span>
-            <span class="caracteristicas-personaje-frontal"><img src="/assets/icons/dado1.png"><p class="caracteristica-frontal" id="caracteristica-3"></p></span>
-          </div>
-          <div class="contenedor-especialidad">
-            <div class="especialidad-personaje">
-              <img src="">
-            </div>
-            <span class="especialidad-nombre"></span>
-          </div>
-          <div class="img-personaje-frontal">
-            <img id="imagen-personaje" class="personaje-historico-item" draggable="false">
-          </div>
-          <div id="face-frontal" class="face frontal">
-            
-            <div class="fondo-frontal">
-              <h1 class="etiqueta-fondo" id="etiqueta-fondo-frontal"></h1>
-              <img id="fondo-frontal" draggable="false">
-              
-            </div>
-          </div>
-          <div class="descripcion-personaje-trasera">
-            
-            <div class="carta-personalidad" id="personalidad-personaje">
-              <span class="caracteristica-personaje-1"></span>
-              <span class="caracteristica-personaje-2"></span>
-              <span class="caracteristica-personaje-3"></span>
-            </div>
-            <div class="descripcion-personaje-texto" id="descripcion-personaje-texto">
-              <p id="descripcion-personaje"></p>
-            </div>
-            <div class="descripcion-personaje-caracteristicas" id="iconos-personaje">
-              <span class="lugar-personaje"><img src="/svg/mundo.svg"><img src="" id="img-lugar-personaje"></span>
-              <span class="reconocimiento-personaje"><img src="/svg/ribbon.svg"></span>
-              <span class="tiempo-personaje"><img draggable="false" src="/svg/tiempo.svg"></span>
-            </div>
-          </div>
-          <img id="imagen-personaje-trasera" class="personaje-historico-item-trasera" draggable="false">
-          
-          <div id="face-trasera" class="face trasera">
-            <div class="img-personaje-trasera">
-              <h1 class="etiqueta-fondo" id="etiqueta-fondo-trasera"></h1>
-              <img id="fondo-trasera">
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- Carta historica: se renderiza desde BD via js/ui/articulos/cartas.js (overlay centrado como dashboard) -->
       <div class="contenedor-capsula-pais">
         <div class="capsula-pais">
           <div class="descripcion-pais">
@@ -1273,6 +1212,7 @@
 
     <script src="/js/ui/notificaciones/notificacionXP.js"></script>
     <script src="/js/services/cartasService.js"></script>
+    <script src="/js/ui/cartas/cartaComponent.js"></script>
     <script src="/js/ui/articulos/cartas.js"></script>
     <script src="/js/ui/articulos/progreso.js"></script>
     <script src="/js/services/articuloService.js"></script>
@@ -1337,4 +1277,5 @@ function TippyCartas() {
     </script>
   </body>
 </html>
+
 

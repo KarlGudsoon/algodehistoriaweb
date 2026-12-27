@@ -61,7 +61,7 @@
     <div class="infocards h-fit">
       <div id="datosPerfil" class="p-4">
         <h2 class="mt-1">DATOS DEL USUARIO</h2>
-        <ul>
+        <ul class="text-texto">
           <li>Nombre: <span class="nombre-usuario"></span></li>
           <li>Correo: <span class="correo-usuario"></span></li>
           <li>Miembro desde: <span class="fecha-miembro"></span></li>
@@ -92,7 +92,11 @@
           >
             Borrar progreso
           </button>
-          <form id="formBorrarProgreso" class="perfil-accion-confirmacion" hidden>
+          <form
+            id="formBorrarProgreso"
+            class="perfil-accion-confirmacion"
+            hidden
+          >
             <label class="perfil-accion-label" for="confirmacionBorrarProgreso">
               Escribe <strong>BORRAR</strong> para confirmar el reinicio total.
             </label>
@@ -104,12 +108,24 @@
               spellcheck="false"
               placeholder="BORRAR"
             />
-            <p id="estadoBorrarProgreso" class="perfil-accion-estado" aria-live="polite"></p>
+            <p
+              id="estadoBorrarProgreso"
+              class="perfil-accion-estado"
+              aria-live="polite"
+            ></p>
             <div class="perfil-accion-botones">
-              <button type="button" id="btnCancelarBorrarProgreso" class="btn-accion btn-accion-secundario">
+              <button
+                type="button"
+                id="btnCancelarBorrarProgreso"
+                class="btn-accion btn-accion-secundario"
+              >
                 Cancelar
               </button>
-              <button type="submit" id="btnConfirmarBorrarProgreso" class="btn-accion btn-accion-advertencia">
+              <button
+                type="submit"
+                id="btnConfirmarBorrarProgreso"
+                class="btn-accion btn-accion-advertencia"
+              >
                 Confirmar borrado
               </button>
             </div>
@@ -120,8 +136,8 @@
           <div class="perfil-accion-info">
             <h3>Eliminar cuenta</h3>
             <p>
-              Elimina tu cuenta y todos tus datos de forma permanente. Esta acción
-              no se puede deshacer.
+              Elimina tu cuenta y todos tus datos de forma permanente. Esta
+              acción no se puede deshacer.
             </p>
           </div>
           <button
@@ -131,7 +147,11 @@
           >
             Eliminar cuenta
           </button>
-          <form id="formEliminarCuenta" class="perfil-accion-confirmacion" hidden>
+          <form
+            id="formEliminarCuenta"
+            class="perfil-accion-confirmacion"
+            hidden
+          >
             <label class="perfil-accion-label" for="passwordEliminarCuenta">
               Contraseña actual
             </label>
@@ -153,12 +173,24 @@
               spellcheck="false"
               placeholder="ELIMINAR"
             />
-            <p id="estadoEliminarCuenta" class="perfil-accion-estado" aria-live="polite"></p>
+            <p
+              id="estadoEliminarCuenta"
+              class="perfil-accion-estado"
+              aria-live="polite"
+            ></p>
             <div class="perfil-accion-botones">
-              <button type="button" id="btnCancelarEliminarCuenta" class="btn-accion btn-accion-secundario">
+              <button
+                type="button"
+                id="btnCancelarEliminarCuenta"
+                class="btn-accion btn-accion-secundario"
+              >
                 Cancelar
               </button>
-              <button type="submit" id="btnConfirmarEliminarCuenta" class="btn-accion btn-accion-peligro">
+              <button
+                type="submit"
+                id="btnConfirmarEliminarCuenta"
+                class="btn-accion btn-accion-peligro"
+              >
                 Eliminar mi cuenta
               </button>
             </div>

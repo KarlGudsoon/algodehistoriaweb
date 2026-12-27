@@ -72,12 +72,17 @@ $stmt = $pdo->prepare('INSERT INTO usuarios (email, password_hash, name) VALUES 
 $stmt->execute([$email, $passwordHash, $name]);
 $userId = $pdo->lastInsertId();
 
+$stmt = $pdo->prepare('SELECT created_at FROM usuarios WHERE id = ?');
+$stmt->execute([$userId]);
+$createdAt = $stmt->fetchColumn();
+
 // Iniciar sesión automáticamente después de registrarse
 session_regenerate_id(true); // previene ataques de fijación de sesión
 
 $_SESSION['user_id'] = $userId;
 $_SESSION['email'] = $email;
 $_SESSION['name'] = $name;
+$_SESSION['created_at'] = $createdAt;
 
 rateLimitLimpiar($pdo, 'registro', $claveIp);
 
@@ -88,8 +93,9 @@ echo json_encode([
     'message' => 'Cuenta creada exitosamente',
     'csrf_token' => $csrfToken,
     'user' => [
-        'id' => $userId,
+        'id' => (int) $userId,
         'email' => $email,
         'name' => $name,
+        'created_at' => $createdAt,
     ]
 ]);
