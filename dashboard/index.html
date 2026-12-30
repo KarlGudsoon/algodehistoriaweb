@@ -17,22 +17,38 @@
   </head>
   <body>
     <div class="nav nav-interno">
-      <a class="contenedor-logo" href="/">
-        <span
-          ><img class="logo" src="/svg/logo.svg" /><img
+      <a
+        class="contenedor-logo flex-col text-accent/75 hover:text-accent *:transition-colors"
+        href="/"
+      >
+        <span>
+          <img class="logo" src="/svg/logo.svg" /><img
             class="logo-dark"
             src="/svg/logo-dark.svg"
         /></span>
+        <p class="text-xs m-0">← Volver al inicio</p>
       </a>
       <ul>
         <li>
           <button data-vista="estadisticas">
-            <img src="/assets/icons/home.svg" />Inicio
+            <img src="/assets/icons/home.svg" /> Inicio
           </button>
         </li>
-        <li><button data-vista="cartas">Cartas</button></li>
-        <li><button data-vista="paises">Países</button></li>
-        <li><button data-vista="perfil">Perfil</button></li>
+        <li>
+          <button data-vista="cartas">
+            <img src="/assets/icons/cards.svg" /> Cartas
+          </button>
+        </li>
+        <li>
+          <button data-vista="paises">
+            <img src="/assets/icons/world.svg" /> Países
+          </button>
+        </li>
+        <li>
+          <button data-vista="perfil">
+            <img src="/assets/icons/master.svg" /> Perfil
+          </button>
+        </li>
       </ul>
       <div class="flex items-center gap-4 md:flex-col">
         <button
@@ -132,4 +148,3 @@
     <script src="/js/3D/crearGlobo.js"></script>
   </body>
 </html>
-

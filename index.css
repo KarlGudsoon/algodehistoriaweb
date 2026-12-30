@@ -2,6 +2,7 @@ html[data-theme="dark"] {
   --primary-color: #181818 !important;
   --secondary-color: #232323 !important;
   --yellow-color: #e92a41 !important;
+  --card-contenido: rgba(24, 24, 24, 0.2) !important;
 }
 
 html[data-theme="dark"] .logo-dark {
@@ -17,6 +18,7 @@ html[data-theme="dark"] .logo {
   --secondary-color: #c2283a;
   --yellow-color: #ffff00;
   --primary-color-dark: #181818;
+  --card-contenido: rgba(233, 42, 64, 0.2) !important;
 
   --prehistoria: #f86d31;
   --antigua: #30a5e8;
@@ -595,6 +597,48 @@ a:hover {
   opacity: 1;
 }
 
+.paginacion-articulos {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+  padding: 0 2rem 1rem 2rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1000;
+}
+
+.paginacion-articulos .pagina-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.paginacion-articulos .pagina-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.paginacion-articulos .pagina-btn.active {
+  background: var(--backgroundColor, #c2283a);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.paginacion-articulos .pagina-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .card-contenido {
   color: white;
   scale: 0;
@@ -605,7 +649,7 @@ a:hover {
     scale 0.5s ease;
   width: 250px;
   height: 300px;
-  background-color: var(--primary-color);
+  background-color: var(--card-contenido);
   border-radius: 2rem;
   position: relative;
   display: flex;
@@ -641,6 +685,7 @@ a:hover {
   font: 900 2rem BreeSerif;
   line-height: 1;
   margin: 0;
+  text-transform: uppercase;
 }
 
 .card-contenido-descripcion {

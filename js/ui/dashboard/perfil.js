@@ -6,18 +6,26 @@ async function inicializarPerfil() {
     renderizarNivel(nivelInfo);
     configurarAccionesPerfil();
   } catch (error) {
-    console.error("Error al cargar el perfil:", error);
+    if (error.message === "No autenticado") {
+      window.location.href = "/auth/";
+    } else {
+      console.error("Error al cargar estadísticas:", error);
+    }
   }
 }
 
 function configurarAccionesPerfil() {
   const btnMostrarBorrar = document.getElementById("btnMostrarBorrarProgreso");
   const formBorrar = document.getElementById("formBorrarProgreso");
-  const btnCancelarBorrar = document.getElementById("btnCancelarBorrarProgreso");
+  const btnCancelarBorrar = document.getElementById(
+    "btnCancelarBorrarProgreso",
+  );
   const inputBorrar = document.getElementById("confirmacionBorrarProgreso");
   const estadoBorrar = document.getElementById("estadoBorrarProgreso");
 
-  const btnMostrarEliminar = document.getElementById("btnMostrarEliminarCuenta");
+  const btnMostrarEliminar = document.getElementById(
+    "btnMostrarEliminarCuenta",
+  );
   const formEliminar = document.getElementById("formEliminarCuenta");
   const btnCancelarEliminar = document.getElementById(
     "btnCancelarEliminarCuenta",
@@ -134,15 +142,14 @@ function configurarAccionesPerfil() {
 }
 
 function alternarFormulario(formulario, deshabilitado) {
-  formulario
-    .querySelectorAll("input, button")
-    .forEach((elemento) => {
-      elemento.disabled = deshabilitado;
-    });
+  formulario.querySelectorAll("input, button").forEach((elemento) => {
+    elemento.disabled = deshabilitado;
+  });
 }
 
 function mostrarEstadoAccion(elemento, mensaje, tipo) {
   if (!elemento) return;
   elemento.textContent = mensaje;
-  elemento.className = `perfil-accion-estado ${tipo ? `es-${tipo}` : ""}`.trim();
+  elemento.className =
+    `perfil-accion-estado ${tipo ? `es-${tipo}` : ""}`.trim();
 }

@@ -24,7 +24,11 @@ async function inicializarColeccion() {
 
     activarBuscadorCartas();
   } catch (error) {
-    console.error("Error al cargar la colección:", error);
+    if (error.message === "No autenticado") {
+      window.location.href = "/auth/";
+    } else {
+      console.error("Error al cargar estadísticas:", error);
+    }
   }
 }
 
@@ -97,7 +101,8 @@ function activarTiltEnNuevasCartas() {
 }
 
 function activarTippyEnNuevasCartas() {
-  const contenedor = document.getElementById("carta-expandida-contenedor") || document;
+  const contenedor =
+    document.getElementById("carta-expandida-contenedor") || document;
   if (typeof activarTippyCarta === "function") {
     activarTippyCarta(contenedor);
   }
@@ -422,9 +427,7 @@ function actualizarEstiloRareza() {
   const campo = select?.closest(".select-campo");
   if (!select || !campo) return;
 
-  const rareza = select.value
-    ? select.selectedOptions[0]?.dataset.rareza
-    : "";
+  const rareza = select.value ? select.selectedOptions[0]?.dataset.rareza : "";
 
   if (rareza) {
     campo.dataset.rareza = rareza;
@@ -432,4 +435,3 @@ function actualizarEstiloRareza() {
     delete campo.dataset.rareza;
   }
 }
-

@@ -119,7 +119,11 @@ async function inicializarPaises() {
       await inicializarCapsulaPais();
     }
   } catch (error) {
-    console.error("Error al cargar la vista de países:", error);
+    if (error.message === "No autenticado") {
+      window.location.href = "/auth/";
+    } else {
+      console.error("Error al cargar estadísticas:", error);
+    }
   }
 }
 

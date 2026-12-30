@@ -24,7 +24,7 @@ async function inicializarEstadisticas() {
     // renderizarHistorialArticulos(datos.historial_articulos);
   } catch (error) {
     if (error.message === "No autenticado") {
-      window.location.href = "/login.html";
+      window.location.href = "/auth/";
     } else {
       console.error("Error al cargar estadísticas:", error);
     }

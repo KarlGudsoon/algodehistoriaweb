@@ -126,6 +126,15 @@
         <div class="contenedor-periodos">
           <button
             class="toggleButton active"
+            style="--color: #6b7280"
+            data-container="cardContainerAll"
+            id="todos"
+          >
+            <img src="/assets/icons/articulo.svg" />
+            <p>TODOS</p>
+          </button>
+          <button
+            class="toggleButton"
             style="--color: var(--prehistoria)"
             data-container="cardContainer1"
             id="prehistoria"
@@ -174,13 +183,14 @@
           type="text"
           id="buscador"
           placeholder="Buscar artículo"
-          onkeyup="filtrarCuestionarios()"
         />
+        <div class="contenedor-cartas active" id="cardContainerAll"></div>
         <div class="contenedor-cartas" id="cardContainer1"></div>
         <div class="contenedor-cartas" id="cardContainer2"></div>
         <div class="contenedor-cartas" id="cardContainer3"></div>
         <div class="contenedor-cartas" id="cardContainer4"></div>
         <div class="contenedor-cartas" id="cardContainer5"></div>
+        <div class="paginacion-articulos active" id="paginacion-articulos"></div>
       </section>
 
       <section class="contenedor-timeline" id="timeline">
